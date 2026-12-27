@@ -1,13 +1,13 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
-        
-
-        mp={}
+        maxx = 0
+        cou = {}
         n = len(nums)
         for i in nums:
-            mp[i] = mp.get(i,0)+1
-        maxx=0
+            cou[i]=cou.get(i,0)+1
+
         for val in nums:
-            if mp[val] > n//2:
-                res=val
-        return res 
+            if cou[val] > n//2:
+                res = val 
+
+        return  res
