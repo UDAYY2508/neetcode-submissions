@@ -5,6 +5,6 @@ class Solution:
         
         count=0
         for i in words:
-            if (s[:len(i)]==i):
+            if s.startswith(i):
                 count+=1
         return count
