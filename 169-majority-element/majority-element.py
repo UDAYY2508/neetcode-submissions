@@ -1,6 +1,5 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
-        maxx = 0
         cou = {}
         n = len(nums)
         for i in nums:
@@ -8,6 +7,4 @@ class Solution:
 
         for val in nums:
             if cou[val] > n//2:
-                res = val 
-
-        return  res
+                return val
