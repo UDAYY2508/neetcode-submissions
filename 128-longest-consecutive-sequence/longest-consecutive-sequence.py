@@ -14,4 +14,3 @@ class Solution:
                 max_=max(max_,l)
 
         return max_
-
