@@ -1,10 +1,10 @@
 class Solution:
     def reverseWords(self, s: str) -> str:
         
-        words= s.split()
-        op=[]
-
-        for w in words:
-            op.append(w[::-1])
-
-        return " ".join(op)
+        words = s.split()
+        res=""
+        for word in words:
+            res+=("".join(word[::-1]+" "))
+        
+        return res[:-1]
+        
