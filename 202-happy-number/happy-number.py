@@ -1,19 +1,16 @@
 class Solution:
     def isHappy(self, n: int) -> bool:
-
-        if n == 1:
-            return True
         
-        seen=set()
-        while n!=1 and n not in seen:
-            seen.add(n)
-            summ=0
-            for i in str(n):
-                summ+=int(i)**2 
-            if summ == 1:
-                return True
+        bag =set()
+        summ=0
+        while summ != 1:
 
-            n=summ
-        return False
-            
-            
+            for ch in str(n):
+                summ+=int(ch)**2
+            if summ in bag:
+                return False
+            elif summ == 1:
+                return True
+            bag.add(summ)
+            n = summ
+            summ = 0
