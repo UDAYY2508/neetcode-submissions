@@ -1,22 +1,21 @@
 class Solution:
-    def sortColors(self, nums: List[int]) -> None:
+    def sortColors(self, nums: list[int]) -> None:
         """
         Do not return anything, modify nums in-place instead.
         """
-        write = 0
-        i = 0
-        j = len(nums)-1
+        h = len(nums)-1
+        l = 0
+        m = 0
 
-        while i<=j:
-            if nums[i] == 1:
-                i+=1
-            elif nums[i] == 0:
-                nums[write],nums[i] =  nums[i],nums[write]
-                write+=1
-                i+=1
+        while m<=h:
+            if nums[m] == 0:
+                nums[l],nums[m]=nums[m],nums[l]
+                m+=1
+                l+=1
+            elif nums[m]==1:
+                m+=1
             else:
-                nums[j],nums[i] =  nums[i],nums[j]
-                j-=1
-                  
+                nums[h],nums[m]=nums[m],nums[h]
+                h-=1
+
         return nums
-            
